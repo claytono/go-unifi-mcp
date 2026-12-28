@@ -112,15 +112,15 @@
         sources = {
           "aarch64-darwin" = {
             url = "https://github.com/modelcontextprotocol/registry/releases/download/v${version}/mcp-publisher_darwin_arm64.tar.gz";
-            hash = "sha256-jeZTYNf2M0Ey9xQYRZ7tUlky9X9mS/rxuZI7nfNcOgA=";
+            hash = "sha256-haByv0B+lukgVpbG9phgDggO2c7QNdCAUpGYB0MCOjU=";
           };
           "x86_64-linux" = {
             url = "https://github.com/modelcontextprotocol/registry/releases/download/v${version}/mcp-publisher_linux_amd64.tar.gz";
-            hash = "sha256-0zhWF2CTPoevbfzkZzsLnnbSu3uVT40JCpKFp3otRJw=";
+            hash = "sha256-oNVG7n0XS4xHRlvlBT3xGZL6+AXME/t2cgy1x7RGJH8=";
           };
           "aarch64-linux" = {
             url = "https://github.com/modelcontextprotocol/registry/releases/download/v${version}/mcp-publisher_linux_arm64.tar.gz";
-            hash = "sha256-5RpVJQFdr7qew4paLvxiS5oiTApfYmMzJla25+1T7fg=";
+            hash = "sha256-AHyleDM7A7TG0OGxZpMqrfyyaDw+PX2oDT0O2sPFya4=";
           };
         };
         src = sources.${pkgs.stdenv.hostPlatform.system} or null;
