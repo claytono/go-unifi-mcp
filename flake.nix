@@ -34,7 +34,7 @@
             "-X github.com/claytono/go-unifi-mcp/internal/server.Version=${version}"
           ];
 
-          vendorHash = "sha256-UtifxYAxmKngtU8muWZ78hUb40+nRh8uMDDkdwAHGRo=";
+          vendorHash = "sha256-JHdVtMjnCoaHNX7I4YsDRp244/X/sJAgDuuGApT7JqU=";
           goSum = ./go.sum;
 
           meta = with pkgs.lib; {
