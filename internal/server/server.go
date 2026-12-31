@@ -121,8 +121,3 @@ func NewClient(cfg *config.Config) (unifi.Client, error) {
 
 	return newUnifiClient(clientCfg)
 }
-
-// Serve starts the MCP server on stdio.
-func Serve(s *server.MCPServer) error {
-	return server.ServeStdio(s)
-}
