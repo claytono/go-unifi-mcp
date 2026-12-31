@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-02
+
 ### Changed
 
 - Build with Go 1.27. macOS binaries now officially require macOS 13 Ventura or
@@ -16,22 +18,45 @@ and this project adheres to
   trust your controller's certificate through the Keychain and also have either
   variable set, unset it or run with `GODEBUG=x509sslcertoverrideplatform=0` to
   restore the previous behavior (#440)
-- Update the MCP SDK from mcp-go v0.57.0 to v1.0.0, adding support for the
+- Update the MCP SDK from mcp-go v0.57.0 to v1.9.0, adding support for the
   2026-07-28 MCP protocol revision, including `server/discover` and the new
   response metadata. Clients on older protocol revisions continue to connect
-  through the legacy initialize handshake (#231, #265)
-- Update the container base image, GitHub Actions, and development tooling, keep
-  Go and nixpkgs current through Renovate and scheduled `flake.lock` updates,
-  and evaluate Renovate PRs with Claude in batched passes (#345, #365, #435,
-  #439)
+  through the legacy initialize handshake. The available tools and their
+  parameters are unchanged; `tools/list` no longer includes an empty
+  `"annotations": {}` for each tool in eager mode (#231, #265, #322, #450, #535,
+  #553, #564, #573, #577)
+- Limit how long the server waits after a client disconnects. As in v0.3.1, tool
+  calls the server has already received still finish, for example when requests
+  are piped into it. It now cancels what is left and exits once two minutes pass
+  without a reply, so a controller that stops responding can't keep the server
+  running (#589)
+- Update the container base image to Alpine 3.25, along with GitHub Actions and
+  development tooling, and automate dependency updates and their evaluation
 
 ### Removed
 
 - Remove Intel Mac (`x86_64-darwin`) support from the Nix flake, because nixpkgs
   26.11 no longer supports it. `nix run github:claytono/go-unifi-mcp` and
   `nix profile install github:claytono/go-unifi-mcp` no longer work on Intel
-  Macs; use the `go-unifi-mcp_darwin_amd64.tar.gz` release archive instead
-  (#437)
+  Macs; use Homebrew or the `go-unifi-mcp_darwin_amd64.tar.gz` release archive
+  instead (#437)
+
+### Fixed
+
+- Fix the last request being ignored when the input ends without a trailing
+  newline. For example, `printf '%s' "$REQUESTS" | go-unifi-mcp` now answers
+  every request instead of dropping the final one (#450, #589)
+
+### Security
+
+- Build release binaries and container images with Go 1.27.5. The v0.3.1
+  binaries were built with Go 1.26.1, and `govulncheck` now lists 29 known
+  vulnerabilities in the Go standard library code they can call, mostly in the
+  HTTP, TLS and certificate handling used to talk to the UniFi controller. It
+  lists none for this release. Updating is recommended
+- Update `golang.org/x/text` to v0.39.0 for CVE-2026-56852, an infinite loop on
+  invalid UTF-8 input. This server does not include the module's affected
+  package, so v0.3.1 was not exposed through this dependency (#585)
 
 ## [0.3.1] - 2026-07-24
 
@@ -121,7 +146,8 @@ and this project adheres to
 - Pre-built binaries for linux and macOS (amd64 and arm64)
 - Configurable site selection and authentication via environment variables
 
-[Unreleased]: https://github.com/claytono/go-unifi-mcp/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/claytono/go-unifi-mcp/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/claytono/go-unifi-mcp/releases/tag/v0.4.0
 [0.3.1]: https://github.com/claytono/go-unifi-mcp/releases/tag/v0.3.1
 [0.3.0]: https://github.com/claytono/go-unifi-mcp/releases/tag/v0.3.0
 [0.2.0]: https://github.com/claytono/go-unifi-mcp/releases/tag/v0.2.0
