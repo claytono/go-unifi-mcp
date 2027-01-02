@@ -30,7 +30,7 @@ range; see their
 
 Download pre-built binaries from the
 [Releases page](https://github.com/claytono/go-unifi-mcp/releases). Binaries are
-available for macOS and Linux (amd64/arm64).
+available for macOS 13 or later and Linux (amd64/arm64).
 
 ```bash
 # macOS (Apple Silicon)
@@ -68,6 +68,9 @@ nix run github:claytono/go-unifi-mcp
 # Install to your profile
 nix profile install github:claytono/go-unifi-mcp
 ```
+
+The flake supports Linux (x86_64 and aarch64) and Apple Silicon Macs. Nixpkgs no
+longer supports Intel Macs, so use the release binary or Homebrew there instead.
 
 ### Docker
 
